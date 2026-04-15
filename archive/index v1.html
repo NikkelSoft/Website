@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NikkelSoft – Model Studio User Validation</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fff7cc;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(135deg, #f2c200, #b08a00);
+      border-bottom: none;
+      padding: 30px;
+      text-align: center;
+    }
+    /* Language switch now below the header, centered in the light yellow area */
+    #language-switch {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 0;
+      margin-top: 0;
+      gap: 8px;
+    }
+    #language-switch span {
+      color: #5c4a00;
+      font-size: 14px;
+      margin-right: 4px;
+    }
+    .lang-btn {
+      background: #b08a00;
+      border: 1px solid #b08a00;
+      color: #ffffff;
+      padding: 6px 10px;
+      margin-left: 5px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .lang-btn.active {
+      background: #ffffff;
+      color: #b08a00;
+      border-color: #b08a00;
+    }
+    .lang-btn:focus {
+      outline: none;
+    }
+    main {
+      max-width: 900px;
+      margin: 20px auto 40px auto;
+      padding: 0 20px;
+    }
+    section {
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    h1, h2 {
+      color: #b08a00;
+    }
+    p {
+      line-height: 1.6;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #5c4a00;
+    }
+    textarea, input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    button[type="submit"] {
+      background: linear-gradient(135deg, #f2c200, #b08a00);
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button[type="submit"]:hover {
+      background-color: #162c48;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="NikkelSoft Logo.png" alt="NikkelSoft logo" style="max-width:300px; height:auto; display:block; margin:0 auto;" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';" />
+    <div id="logo-fallback" style="display:none; font-size:48px; font-weight:bold; color:#fff; letter-spacing:1px;">
+      NikkelSoft<br/>
+      <span style="font-size:20px; font-weight:normal;" data-i18n="header-tagline">interactive learning solutions</span>
+    </div>
+  </header>
+
+  <!-- Language switch moved here, under the banner in the light yellow area -->
+  <div id="language-switch">
+    <span>Language / Taal:</span>
+    <button type="button" class="lang-btn" data-lang="en">EN</button>
+    <button type="button" class="lang-btn" data-lang="nl">NL</button>
+  </div>
+
+  <main>
+
+    <section>
+      <h1 data-i18n="section1-title">User Validation for Model Studio</h1>
+      <p data-i18n="intro-1">
+        At <strong>NikkelSoft</strong>, we are developing <strong>Model Studio</strong>, a tool designed to make complex concepts easier to understand through interactive learning and model-based exploration.
+      </p>
+      <p data-i18n="intro-2">
+        The purpose of this user validation is to better understand your current challenges, unmet needs, and expectations when it comes to interactive learning tools. Your input will directly influence the direction and design of Model Studio.
+      </p>
+      <p data-i18n="intro-3">
+        <strong>When you complete and submit the form you will be the first to get free access to the tool when it is launched.</strong>
+      </p>
+    </section>
+
+    <section>
+      <h2 data-i18n="section2-title">Your Experience &amp; Unmet Needs</h2>
+
+      <p data-i18n="section2-intro">
+        The following questions also explore the complexity, fragmentation, and cost of the tools you currently use for learning or teaching.
+      </p>
+
+      <p data-i18n="section2-note">
+        <em>
+          After submitting the form, an email will be sent that includes the text of all questions and your answers.
+        </em>
+      </p>
+
+      <form id="validationForm" action="submit-validation.php" method="POST" onsubmit="return validateForm();">
+
+        <div class="question">
+          <label for="name" data-i18n="label-name">Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Your name"
+            data-i18n-placeholder="placeholder-name"
+          />
+        </div>
+
+        <div class="question">
+          <label for="email" data-i18n="label-email">Email</label>
+          <input
+            type="text"
+            id="email"
+            name="email"
+            placeholder="Your email address"
+            data-i18n-placeholder="placeholder-email"
+          />
+        </div>
+
+        <div class="question">
+          <label for="q1" data-i18n="label-q1">1. Foo?</label>
+          <textarea
+            id="q1"
+            name="q1"
+            placeholder="Foo"
+            data-i18n-placeholder="placeholder-q1"
+          ></textarea>
+        </div>
+
+        <div class="question">
+          <label for="q2" data-i18n="label-q2">2. Foo?</label>
+          <textarea
+            id="q2"
+            name="q2"
+            placeholder="Foo"
+            data-i18n-placeholder="placeholder-q2"
+          ></textarea>
+        </div>
+
+        <div class="question">
+          <label for="q3" data-i18n="label-q3">3. Foo?</label>
+          <textarea
+            id="q3"
+            name="q3"
+            placeholder="Foo..."
+            data-i18n-placeholder="placeholder-q3"
+          ></textarea>
+        </div>
+
+        <div class="question">
+          <label for="q4" data-i18n="label-q4">4. Foo?</label>
+          <textarea
+            id="q4"
+            name="q4"
+            placeholder="Foo..."
+            data-i18n-placeholder="placeholder-q4"
+          ></textarea>
+        </div>
+
+        <div class="question">
+          <label for="q5" data-i18n="label-q5">5. Foo?</label>
+          <textarea
+            id="q5"
+            name="q5"
+            placeholder="Foo..."
+            data-i18n-placeholder="placeholder-q5"
+          ></textarea>
+        </div>
+
+        <div class="question">
+          <label for="q6" data-i18n="label-q6">6. Foo?</label>
+          <textarea
+            id="q6"
+            name="q6"
+            placeholder="Foo..."
+            data-i18n-placeholder="placeholder-q6"
+          ></textarea>
+        </div>
+
+        <div class="question">
+          <label for="q7" data-i18n="label-q7">7. Foo?</label>
+          <textarea
+            id="q7"
+            name="q7"
+            placeholder="Foo..."
+            data-i18n-placeholder="placeholder-q7"
+          ></textarea>
+        </div>
+
+        <div class="question">
+          <label for="q8" data-i18n="label-q8">8. Foo?</label>
+          <textarea
+            id="q8"
+            name="q8"
+            placeholder="Foo..."
+            data-i18n-placeholder="placeholder-q8"
+          ></textarea>
+        </div>
+
+        <div class="question">
+          <label for="q9" data-i18n="label-q9">9. Foo?</label>
+          <textarea
+            id="q9"
+            name="q9"
+            placeholder="Foo..."
+            data-i18n-placeholder="placeholder-q9"
+          ></textarea>
+        </div>
+
+        <div class="question">
+          <label for="q10" data-i18n="label-q10">10. Foo?</label>
+          <textarea
+            id="q10"
+            name="q10"
+            placeholder="Foo..."
+            data-i18n-placeholder="placeholder-q10"
+          ></textarea>
+        </div>
+
+        <div class="question">
+          <label>
+            <input type="checkbox" id="robotCheck" name="robotCheck" />
+            <span data-i18n="checkbox-robot">I am not a robot</span>
+          </label>
+        </div>
+
+        <button type="submit" data-i18n="button-submit">Submit Feedback</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer data-i18n="footer-text">
+    © 2026 NikkelSoft – User Validation for Model Studio
+  </footer>
+
+<script>
+  var currentLang = 'en';
+
+  var translations = {
+    en: {
+      'page-title': 'NikkelSoft – Model Studio User Validation',
+      'header-tagline': 'learning innovators',
+      'section1-title': 'User Validation for Model Studio',
+      'intro-1': 'At <strong>NikkelSoft</strong>, we are developing <strong>Model Studio</strong>, a tool designed to make concepts easier to understand through interactive learning and model-based animations (e.g. gamification).',
+      'intro-2': 'The purpose of this user validation is to better understand your current challenges, unmet needs, and expectations when it comes to interactive learning tools. Your input will directly influence the direction and design of Model Studio.',
+      'intro-3': '<strong>When you complete and submit the form you will be the first to get free access to the tool when it is launched.</strong>',
+      'section2-title': 'Your Experience &amp; Unmet Needs',
+      'section2-intro': 'The following questions also explore the complexity, fragmentation, and cost of the tools you currently use for learning or teaching.',
+      'section2-note': '<em>Your email address will only be used to inform you when the tool is released</em>',
+      'label-name': 'Name',
+      'label-email': 'Email',
+      'label-q1': '1. What learning material is motivating and what not?',
+      'label-q2': '2. Which tools and apps do you currently use for interactive learning?',
+      'label-q3': '3. What aspects of these tools do you find valuable, and where do you experience limitations or frustrations?',
+      'label-q4': '4. Approximately how many separate user accounts are required for these tools?',
+      'label-q5': '5. What is the estimated total cost of your current tools per year?',
+      'label-q6': '6. In what ways do these accounts limit the effective use of these tools?',
+      'label-q7': '7. If possible, would you prefere one tool serving all your interactive learning material?',
+      'label-q8': '8. Would you prefer a paid fee for montly descriptions or only pay for your learning material as needed?',
+      'label-q9': '9. Would you prefer to create your own interactive learning material and share or sell that to others?',
+      'label-q10': '10. Additional comments or remarks',
+      'checkbox-robot': 'I am not a robot',
+      'button-submit': 'Submit Feedback',
+      'footer-text': '© 2026 NikkelSoft – User Validation for Model Studio',
+      'placeholder-name': 'Your name',
+      'placeholder-email': 'Your email address',
+      'placeholder-q1': 'Traditional and/or interactive...',
+      'placeholder-q2': 'Describe your current approach...',
+      'placeholder-q3': 'What does work well today and what not?',
+      'placeholder-q4': 'e.g. one account per tool, shared accounts, role-based accounts...',
+      'placeholder-q5': 'Include licenses, subscriptions, add-ons, or hidden costs if applicable...',
+      'placeholder-q6': 'Describe practical or organizational barriers...',
+      'placeholder-q7': 'Like a one-stop-shop...',
+      'placeholder-q8': 'Pay per use...',
+      'placeholder-q9': 'Like teachers pay teachers...',
+      'placeholder-q10': 'What are your other unmet needs?',
+      'alert-robot': 'Please confirm that you are not a robot before submitting.',
+      'alert-name': 'Please enter your name.',
+      'alert-email': 'Please enter your email address.',
+      'alert-questions': 'Please answer all questions before submitting.'
+    },
+    nl: {
+      'page-title': 'NikkelSoft – Model Studio Gebruikersvalidatie',
+      'header-tagline': 'learning innovators',
+      'section1-title': 'Gebruikersvalidatie voor Model Studio',
+      'intro-1': 'Bij <strong>NikkelSoft</strong> ontwikkelen we <strong>Model Studio</strong>, een tool die is ontworpen om concepten beter begrijpelijk te maken via interactieve leerervaringen en model-gebaseerde animaties (e.g. gamification).',
+      'intro-2': 'Het doel van deze gebruikersvalidatie is om je huidige uitdagingen, onvervulde behoeften en verwachtingen rondom interactieve leertools beter te begrijpen. Jouw input heeft direct invloed op de richting en het ontwerp van Model Studio.',
+      'intro-3': '<strong>Wanneer je dit formulier invult en verstuurt, hoor jij als eerste bij de mensen die gratis toegang krijgen tot de tool zodra deze wordt gelanceerd.</strong>',
+      'section2-title': 'Je ervaring &amp; onvervulde behoeften',
+      'section2-intro': 'De volgende vragen gaan ook in op de complexiteit, versnippering en kosten van de tools die je nu gebruikt om te leren of les te geven.',
+      'section2-note': '<em>Je email adres wordt alleen gebruikt om je te informeren wanneer het tool wordt gelanceerd</em>',
+      'label-name': 'Naam',
+      'label-email': 'E-mail',
+      'label-q1': '1. Welk leermateriaal is motiverend en wat niet?',
+      'label-q2': '2. Welke tools en apps gebruik je momenteel voor interactieve leeractiviteiten?',
+      'label-q3': '3. Welke aspecten van deze tools vind je waardevol en waar ervaar je beperkingen of frustraties?',
+      'label-q4': '4. Hoeveel afzonderlijke gebruikersaccounts zijn er ongeveer nodig voor al deze tools?',
+      'label-q5': '5. Wat is de geschatte totale kostprijs van je huidige tools per per jaar?',
+      'label-q6': '6. Op welke manieren beperken deze accounts het effectieve gebruik van deze tools?',
+      'label-q7': '7. Zou je, als het mogelijk is, liever één tool hebben voor al je interactieve leermateriaal?',
+      'label-q8': '8. Betaal je liever een bedrag voor maandabonnementen, of betaal je liever alleen voor leermateriaal?',
+      'label-q9': '9. Zou je je eigen interactieve leermateriaal willen maken, en dat met anderen  delen of verkopen?',
+      'label-q10': '10. Verdere opmerkingen of toelichtingen',
+      'checkbox-robot': 'Ik ben geen robot',
+      'button-submit': 'Verstuur feedback',
+      'footer-text': '© 2026 NikkelSoft – Gebruikersvalidatie voor Model Studio',
+      'placeholder-name': 'Je naam',
+      'placeholder-email': 'Je e-mailadres',
+      'placeholder-q1': 'Traditioneel en/of interactief...',
+      'placeholder-q2': 'Beschrijf je huidige aanpak...',
+      'placeholder-q3': 'Wat werkt vandaag goed en wat niet?',
+      'placeholder-q4': 'Bijvoorbeeld één account per tool, gedeelde accounts, rollen-gebaseerde accounts...',
+      'placeholder-q5': 'Neem indien van toepassing licenties, abonnementen, add-ons of verborgen kosten mee...',
+      'placeholder-q6': 'Beschrijf praktische of organisatorische drempels...',
+      'placeholder-q7': 'Zoals een one-stop-shop...',
+      'placeholder-q8': 'Betalen naar wat je gebruikt ...',
+      'placeholder-q9': 'Zoals “teachers pay teachers”...',
+      'placeholder-q10': 'Wat zijn je andere onvervulde behoeften?',
+      'alert-robot': 'Bevestig alsjeblieft dat je geen robot bent voordat je het formulier verstuurt.',
+      'alert-name': 'Vul alsjeblieft je naam in.',
+      'alert-email': 'Vul alsjeblieft je e-mailadres in.',
+      'alert-questions': 'Beantwoord alsjeblieft alle vragen voordat je het formulier verstuurt.'
+    }
+  };
+
+  function setLanguage(lang) {
+    currentLang = lang;
+
+    document.documentElement.lang = lang;
+
+    if (translations[lang]['page-title']) {
+      document.title = translations[lang]['page-title'];
+    }
+
+    var i18nEls = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < i18nEls.length; i++) {
+      var el = i18nEls[i];
+      var key = el.getAttribute('data-i18n');
+      var value = translations[lang][key];
+      if (value !== undefined) {
+        el.innerHTML = value;
+      }
+    }
+
+    var phEls = document.querySelectorAll('[data-i18n-placeholder]');
+    for (var j = 0; j < phEls.length; j++) {
+      var el2 = phEls[j];
+      var key2 = el2.getAttribute('data-i18n-placeholder');
+      var value2 = translations[lang][key2];
+      if (value2 !== undefined) {
+        el2.setAttribute('placeholder', value2);
+      }
+    }
+
+    var buttons = document.querySelectorAll('.lang-btn');
+    for (var k = 0; k < buttons.length; k++) {
+      var btn = buttons[k];
+      var isActive = btn.getAttribute('data-lang') === lang;
+      if (isActive) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    }
+  }
+
+  function validateForm() {
+    var robotCheck = document.getElementById('robotCheck');
+    var name = document.getElementById('name');
+    var email = document.getElementById('email');
+    var requiredTextareas = document.querySelectorAll('textarea');
+
+    if (!robotCheck.checked) {
+      alert(translations[currentLang]['alert-robot']);
+      return false;
+    }
+
+    if (!name.value.replace(/\s+/g, '')) {
+      alert(translations[currentLang]['alert-name']);
+      name.focus();
+      return false;
+    }
+
+    if (!email.value.replace(/\s+/g, '')) {
+      alert(translations[currentLang]['alert-email']);
+      email.focus();
+      return false;
+    }
+
+    for (var i = 0; i < requiredTextareas.length; i++) {
+      if (!requiredTextareas[i].value.replace(/\s+/g, '')) {
+        alert(translations[currentLang]['alert-questions']);
+        requiredTextareas[i].focus();
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    var buttons = document.querySelectorAll('.lang-btn');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function() {
+        var lang = this.getAttribute('data-lang');
+        setLanguage(lang);
+      });
+    }
+
+    // Default language: change 'en' to 'nl' if you want Dutch by default
+    setLanguage('en');
+  });
+</script>
+
+</body>
+</html>
