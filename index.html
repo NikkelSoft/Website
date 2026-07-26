@@ -10,15 +10,19 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --gold:       #f2c200;
-      --gold-dark:  #b08a00;
-      --gold-dim:   rgba(242,194,0,0.15);
-      --bg:         #09090f;
-      --bg2:        #111118;
-      --bg3:        #1a1a26;
-      --text:       #e8e8f0;
-      --muted:      #888899;
-      --border:     rgba(242,194,0,0.2);
+      /* Logo palette: NikkelSoft yellow + white */
+      --gold:       #f5c518;   /* logo yellow — fills, blocks, accents */
+      --gold-dark:  #e0a800;
+      --gold-ink:   #8a6a00;   /* readable "yellow" for text on white */
+      --gold-dim:   rgba(245,197,24,0.16);
+      --bg:         #ffffff;
+      --bg2:        #fffdf4;
+      --bg3:        #fff7dd;
+      --text:       #17171d;
+      --muted:      #5f6070;
+      --border:     rgba(23,23,29,0.10);
+      --border-gold:rgba(245,197,24,0.55);
+      --ink-btn:    #17171d;   /* text on yellow buttons */
     }
 
     html { scroll-behavior: smooth; }
@@ -39,9 +43,10 @@
       align-items: center;
       justify-content: space-between;
       padding: 16px 40px;
-      background: rgba(9,9,15,0.85);
+      background: rgba(255,255,255,0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 12px rgba(23,23,29,0.05);
     }
     .nav-logo img {
       height: 36px;
@@ -50,7 +55,7 @@
     .nav-logo .logo-text {
       font-size: 20px;
       font-weight: 700;
-      color: var(--gold);
+      color: var(--gold-ink);
       letter-spacing: 1px;
     }
     .nav-right {
@@ -71,12 +76,12 @@
     }
     .lang-btn.active, .lang-btn:hover {
       background: var(--gold-dim);
-      border-color: var(--gold);
-      color: var(--gold);
+      border-color: var(--border-gold);
+      color: var(--gold-ink);
     }
     .nav-cta {
       background: var(--gold);
-      color: #09090f;
+      color: var(--ink-btn);
       border: none;
       padding: 8px 20px;
       border-radius: 4px;
@@ -88,6 +93,16 @@
       transition: opacity 0.2s;
     }
     .nav-cta:hover { opacity: 0.85; }
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 4px;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--gold-ink); }
+    @media (max-width: 600px) { .nav-link { display: none; } }
 
     /* ── HERO ── */
     .hero {
@@ -106,8 +121,8 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(242,194,0,0.12) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(242,194,0,0.05) 0%, transparent 60%);
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(245,197,24,0.30) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(245,197,24,0.14) 0%, transparent 60%);
       pointer-events: none;
     }
     .hero-badge {
@@ -115,12 +130,12 @@
       align-items: center;
       gap: 6px;
       background: var(--gold-dim);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-gold);
       border-radius: 100px;
       padding: 6px 16px;
       font-size: 12px;
       font-weight: 600;
-      color: var(--gold);
+      color: var(--gold-ink);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-bottom: 32px;
@@ -128,7 +143,7 @@
     .hero-badge::before {
       content: '';
       width: 6px; height: 6px;
-      background: var(--gold);
+      background: var(--gold-dark);
       border-radius: 50%;
       animation: pulse 2s infinite;
     }
@@ -146,7 +161,8 @@
     }
     .hero h1 em {
       font-style: normal;
-      color: var(--gold);
+      color: var(--gold-ink);
+      background: linear-gradient(180deg, transparent 62%, rgba(245,197,24,0.45) 62%);
     }
     .hero-sub {
       font-size: clamp(1rem, 2vw, 1.25rem);
@@ -163,7 +179,8 @@
     }
     .btn-primary {
       background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-      color: #09090f;
+      color: var(--ink-btn);
+      box-shadow: 0 2px 14px rgba(245,197,24,0.45);
       border: none;
       padding: 14px 32px;
       font-size: 15px;
@@ -179,7 +196,7 @@
     .btn-ghost {
       background: transparent;
       color: var(--text);
-      border: 1px solid rgba(232,232,240,0.2);
+      border: 1px solid rgba(23,23,29,0.18);
       padding: 14px 32px;
       font-size: 15px;
       font-weight: 600;
@@ -190,7 +207,7 @@
       transition: border-color 0.2s;
       display: inline-block;
     }
-    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-ghost:hover { border-color: var(--gold-dark); color: var(--gold-ink); }
     .hero-scroll {
       position: absolute;
       bottom: 36px;
@@ -219,6 +236,51 @@
       100% { transform: scaleY(0); transform-origin: bottom; }
     }
 
+    /* ── MISSION BAND ── */
+    .mission-section {
+      padding: 90px 24px;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+    }
+    .mission-head { max-width: 720px; margin-bottom: 56px; }
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 40px;
+    }
+    .mission-item { position: relative; padding-top: 20px; }
+    .mission-item::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 44px; height: 4px;
+      border-radius: 2px;
+      background: var(--gold);
+    }
+    .mission-word {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .mission-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .mission-quote {
+      margin-top: 52px;
+      padding: 28px 32px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      max-width: 780px;
+    }
+    .mission-quote strong { color: var(--gold-ink); font-weight: 700; }
+
     /* ── PROBLEM SECTION ── */
     .section {
       padding: 100px 24px;
@@ -232,7 +294,7 @@
       font-weight: 700;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-ink);
       margin-bottom: 16px;
     }
     .section-title {
@@ -263,12 +325,12 @@
       overflow: hidden;
       transition: border-color 0.3s;
     }
-    .pain-card:hover { border-color: rgba(242,194,0,0.5); }
+    .pain-card:hover { border-color: var(--border-gold); box-shadow: 0 6px 24px rgba(23,23,29,0.06); }
     .pain-card::before {
       content: '';
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 2px;
+      height: 3px;
       background: linear-gradient(90deg, var(--gold), transparent);
     }
     .pain-icon {
@@ -301,7 +363,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse 70% 80% at 60% 50%, rgba(242,194,0,0.06) 0%, transparent 70%);
+      background: radial-gradient(ellipse 70% 80% at 60% 50%, rgba(245,197,24,0.18) 0%, transparent 70%);
       pointer-events: none;
     }
     .teaser-inner {
@@ -323,7 +385,7 @@
       letter-spacing: -0.02em;
       margin-bottom: 20px;
     }
-    .teaser-title em { font-style: normal; color: var(--gold); }
+    .teaser-title em { font-style: normal; color: var(--gold-ink); }
     .teaser-body {
       color: var(--muted);
       font-size: 0.95rem;
@@ -337,74 +399,166 @@
     }
     .pill {
       background: var(--gold-dim);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-gold);
       border-radius: 100px;
       padding: 6px 16px;
       font-size: 12px;
       font-weight: 600;
-      color: var(--gold);
+      color: var(--gold-ink);
     }
     .teaser-visual {
       position: relative;
     }
-    .mystery-box {
-      background: var(--bg3);
+    /* ── BUILDING BLOCKS VISUAL ── */
+    .blocks-box {
+      background: #fff;
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 40px;
-      text-align: center;
+      padding: 36px;
       position: relative;
-      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(23,23,29,0.07);
     }
-    .mystery-box::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 30% 30%, rgba(242,194,0,0.08), transparent 50%),
-        radial-gradient(circle at 70% 70%, rgba(242,194,0,0.05), transparent 50%);
-    }
-    .mystery-grid {
+    .blocks-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 20px;
-      filter: blur(4px);
-      opacity: 0.5;
-      position: relative;
-      z-index: 1;
+      gap: 10px;
     }
-    .mystery-cell {
+    /* A brick: rounded body + studs on top, like a LEGO piece */
+    .brick {
       aspect-ratio: 1;
       border-radius: 8px;
-      background: linear-gradient(135deg, var(--gold-dim), rgba(242,194,0,0.05));
-      border: 1px solid var(--border);
-    }
-    .mystery-cell.active {
-      background: linear-gradient(135deg, rgba(242,194,0,0.35), rgba(176,138,0,0.2));
-      border-color: rgba(242,194,0,0.5);
-    }
-    .mystery-lock {
-      position: absolute;
-      inset: 0;
+      background: linear-gradient(160deg, #ffe27a, var(--gold));
+      border: 1px solid var(--gold-dark);
+      position: relative;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      z-index: 2;
+      font-size: 22px;
+      transition: transform 0.25s ease;
     }
-    .lock-icon {
-      font-size: 40px;
-      filter: drop-shadow(0 0 12px rgba(242,194,0,0.4));
+    .brick::before, .brick::after {
+      content: '';
+      position: absolute;
+      top: 6px;
+      width: 18%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(224,168,0,0.5);
     }
-    .lock-label {
+    .brick::before { left: 22%; }
+    .brick::after  { right: 22%; }
+    .brick:hover { transform: translateY(-4px); }
+    /* An empty slot: your own block goes here */
+    .brick.slot {
+      background: var(--bg3);
+      border: 1px dashed var(--gold-dark);
+      color: var(--gold-dark);
+      font-size: 26px;
+      font-weight: 300;
+    }
+    .brick.slot::before, .brick.slot::after { background: transparent; border-color: rgba(224,168,0,0.35); }
+    .blocks-title {
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--muted);
+      margin-bottom: 14px;
     }
+    .blocks-legend {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+    .legend-swatch {
+      width: 14px; height: 14px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .legend-swatch.owned {
+      background: linear-gradient(160deg, #ffe27a, var(--gold));
+      border: 1px solid var(--gold-dark);
+    }
+    .legend-swatch.missing {
+      background: var(--bg3);
+      border: 1px dashed var(--gold-dark);
+    }
+
+    /* ── HOW IT WORKS (steps) ── */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      counter-reset: step;
+    }
+    .step-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 28px;
+      position: relative;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .step-card:hover { border-color: var(--border-gold); box-shadow: 0 6px 24px rgba(23,23,29,0.06); }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: var(--gold);
+      color: var(--ink-btn);
+      font-weight: 900;
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+    .step-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .step-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── AI SECTION ── */
+    .ai-section {
+      padding: 100px 24px;
+      background: var(--bg3);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .ai-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 20px;
+    }
+    @media (max-width: 700px) { .ai-compare { grid-template-columns: 1fr; } }
+    .ai-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 28px;
+    }
+    .ai-card.good { border-color: var(--border-gold); }
+    .ai-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; }
+    .ai-list { list-style: none; }
+    .ai-list li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+      padding-left: 26px;
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .ai-list li::before {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 700;
+    }
+    .ai-card.bad .ai-list li::before  { content: '✕'; color: #c25b5b; }
+    .ai-card.good .ai-list li::before { content: '✓'; color: var(--gold-dark); }
 
     /* ── FEATURES HINT ── */
     .hints-section { padding: 100px 24px; }
@@ -431,7 +585,7 @@
       font-size: 42px;
       font-weight: 900;
       color: var(--gold);
-      opacity: 0.25;
+      opacity: 0.9;
       line-height: 1;
       margin-bottom: 12px;
     }
@@ -444,6 +598,117 @@
       font-size: 0.85rem;
       color: var(--muted);
       line-height: 1.6;
+    }
+
+    /* ── LIVE PROTOTYPE ── */
+    .demo-section {
+      padding: 100px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .demo-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 50% 0%, rgba(245,197,24,0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .demo-card {
+      max-width: 900px;
+      margin: 0 auto;
+      background: linear-gradient(160deg, #fffdf4, #fff);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 56px 48px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(23,23,29,0.08);
+    }
+    @media (max-width: 600px) { .demo-card { padding: 40px 24px; } }
+    .demo-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border-gold);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-ink);
+      margin-bottom: 24px;
+    }
+    .demo-title {
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .demo-body {
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.65;
+      max-width: 620px;
+      margin: 0 auto 32px;
+    }
+    .demo-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .demo-stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 22px;
+      min-width: 120px;
+    }
+    .demo-stat-num {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--gold-ink);
+      line-height: 1;
+    }
+    .demo-stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    /* CTA becomes active only once a prototype URL is set (see script). */
+    .demo-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--ink-btn);
+      border: none;
+      padding: 16px 36px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 8px;
+      font-family: inherit;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(245,197,24,0.5);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .demo-cta:hover { opacity: 0.92; transform: translateY(-1px); }
+    .demo-cta[data-disabled="true"] {
+      background: var(--bg3);
+      color: var(--gold-ink);
+      box-shadow: none;
+      cursor: default;
+      border: 1px dashed var(--gold-dark);
+    }
+    .demo-cta[data-disabled="true"]:hover { opacity: 1; transform: none; }
+    .demo-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 16px;
     }
 
     /* ── FORM SECTION ── */
@@ -470,11 +735,11 @@
 
     .form-intro {
       background: var(--gold-dim);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-gold);
       border-radius: 8px;
       padding: 16px 20px;
       font-size: 0.9rem;
-      color: var(--gold);
+      color: var(--gold-ink);
       margin-bottom: 36px;
       line-height: 1.6;
     }
@@ -491,8 +756,8 @@
     textarea {
       width: 100%;
       padding: 12px 16px;
-      background: var(--bg2);
-      border: 1px solid rgba(232,232,240,0.12);
+      background: #fff;
+      border: 1px solid rgba(23,23,29,0.16);
       border-radius: 6px;
       color: var(--text);
       font-size: 14px;
@@ -502,10 +767,11 @@
     input[type="text"]:focus,
     textarea:focus {
       outline: none;
-      border-color: var(--gold);
+      border-color: var(--gold-dark);
+      box-shadow: 0 0 0 3px var(--gold-dim);
     }
     input[type="text"]::placeholder,
-    textarea::placeholder { color: #555566; }
+    textarea::placeholder { color: #9a9aa8; }
     textarea {
       min-height: 100px;
       resize: vertical;
@@ -530,7 +796,7 @@
     button[type="submit"] {
       width: 100%;
       background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-      color: #09090f;
+      color: var(--ink-btn);
       border: none;
       padding: 16px;
       font-size: 15px;
@@ -571,7 +837,7 @@
     .footer-brand {
       font-size: 15px;
       font-weight: 700;
-      color: var(--gold);
+      color: var(--gold-ink);
     }
     .footer-text {
       font-size: 12px;
@@ -597,6 +863,7 @@
       <span class="logo-text" style="display:none;">NikkelSoft</span>
     </div>
     <div class="nav-right">
+      <a href="#demo" class="nav-link" data-i18n="nav-demo">Live demo</a>
       <button type="button" class="lang-btn" data-lang="en">EN</button>
       <button type="button" class="lang-btn" data-lang="nl">NL</button>
       <a href="#early-access" class="nav-cta" data-i18n="nav-cta">Get Early Access</a>
@@ -606,15 +873,45 @@
   <!-- HERO -->
   <section class="hero">
     <span class="hero-badge" data-i18n="hero-badge">Coming Soon</span>
-    <h1><span data-i18n="hero-h1a">Interactive learning</span><br/><em data-i18n="hero-h1b">is about to change.</em></h1>
+    <h1><span data-i18n="hero-h1a">Learning material,</span><br/><em data-i18n="hero-h1b">built from blocks.</em></h1>
     <p class="hero-sub" data-i18n="hero-sub">
-      We're building something that will make high-quality interactive learning accessible and affordable for every teacher and learner on the planet.
+      Browse the store and pick the lesson you need. Already own the blocks it's built from? It's yours for free. Missing a few? Buy those once — and keep them forever.
     </p>
     <div class="hero-actions">
       <a href="#early-access" class="btn-primary" data-i18n="hero-cta-primary">Get Early Access — It's Free</a>
-      <a href="#problem" class="btn-ghost" data-i18n="hero-cta-secondary">Learn More</a>
+      <a href="#mission" class="btn-ghost" data-i18n="hero-cta-secondary">Learn More</a>
     </div>
     <div class="hero-scroll"><span data-i18n="hero-scroll">Scroll</span></div>
+  </section>
+
+  <!-- MISSION BAND -->
+  <section class="mission-section" id="mission">
+    <div class="section-inner">
+      <div class="mission-head">
+        <p class="section-label" data-i18n="mission-label">What We're Building For</p>
+        <h2 class="section-title" data-i18n="mission-title">Better, more sustainable, more affordable.</h2>
+        <p class="section-sub" style="margin-bottom:0;" data-i18n="mission-sub">
+          Teachers and schools that want to make their own learning material need more than good intentions — they need a foundation that makes sharing and adapting effortless. That foundation is what we build.
+        </p>
+      </div>
+      <div class="mission-grid">
+        <div class="mission-item">
+          <div class="mission-word" data-i18n="mission1-word">Better</div>
+          <p class="mission-desc" data-i18n="mission1-desc">Every teacher can add, adapt or remove parts of a lesson. Not one approach forced on everyone — room for different teachers with different learners.</p>
+        </div>
+        <div class="mission-item">
+          <div class="mission-word" data-i18n="mission2-word">More sustainable</div>
+          <p class="mission-desc" data-i18n="mission2-desc">Material that lasts, because any single part can be replaced without rebuilding the whole. Improvements accumulate instead of expiring.</p>
+        </div>
+        <div class="mission-item">
+          <div class="mission-word" data-i18n="mission3-word">More affordable</div>
+          <p class="mission-desc" data-i18n="mission3-desc">The material itself is free. You pay once for the blocks it's built from — not a licence per student, per subject, every single year.</p>
+        </div>
+      </div>
+      <p class="mission-quote" data-i18n="mission-quote">
+        A brilliant lesson from a teacher in one corner of the country should be <strong>directly usable</strong> by a colleague in the other — without a rebuild, without a negotiation, without a publisher in between.
+      </p>
+    </div>
   </section>
 
   <!-- PROBLEM -->
@@ -649,36 +946,99 @@
   <section class="teaser-section">
     <div class="teaser-inner section-inner">
       <div class="teaser-content">
-        <p class="section-label" data-i18n="teaser-label">The Solution</p>
-        <h2 class="teaser-title"><span data-i18n="teaser-title-a">One platform.</span><br/><em data-i18n="teaser-title-b">Every device. Every learner.</em></h2>
+        <p class="section-label" data-i18n="teaser-label">The Concept</p>
+        <h2 class="teaser-title"><span data-i18n="teaser-title-a">You pay for bricks.</span><br/><em data-i18n="teaser-title-b">Never for the drawing.</em></h2>
         <p class="teaser-body" data-i18n="teaser-body">
-          We're working on something fundamentally different. Not another tool to add to your stack — a new way to think about how interactive learning content is created, shared, and experienced.
+          Think of a LEGO set. There's the building instruction, and there are the bricks. Hand the instruction to a friend and — if they have the right bricks — they can build the same house or race car themselves. If a few bricks are missing, they buy just those.
+        </p>
+        <p class="teaser-body" data-i18n="teaser-body2">
+          Model Studio works exactly like that. Lesson material is the instruction: always free. The interactive blocks it's built from are the bricks: you buy each one once, and it's yours for every lesson you ever open.
         </p>
         <div class="teaser-pills">
-          <span class="pill" data-i18n="pill1">Affordable</span>
-          <span class="pill" data-i18n="pill2">Device independent</span>
-          <span class="pill" data-i18n="pill3">No coding needed</span>
-          <span class="pill" data-i18n="pill4">Create &amp; share</span>
-          <span class="pill" data-i18n="pill5">Worldwide</span>
+          <span class="pill" data-i18n="pill1">Material is free</span>
+          <span class="pill" data-i18n="pill2">Blocks bought once</span>
+          <span class="pill" data-i18n="pill3">No subscription</span>
+          <span class="pill" data-i18n="pill4">No coding needed</span>
+          <span class="pill" data-i18n="pill5">Share with anyone</span>
         </div>
       </div>
       <div class="teaser-visual">
-        <div class="mystery-box">
-          <div class="mystery-grid">
-            <div class="mystery-cell active"></div>
-            <div class="mystery-cell"></div>
-            <div class="mystery-cell active"></div>
-            <div class="mystery-cell"></div>
-            <div class="mystery-cell active"></div>
-            <div class="mystery-cell"></div>
-            <div class="mystery-cell active"></div>
-            <div class="mystery-cell active"></div>
-            <div class="mystery-cell"></div>
+        <div class="blocks-box">
+          <p class="blocks-title" data-i18n="blocks-title">One lesson · 9 blocks</p>
+          <div class="blocks-grid">
+            <div class="brick">📐</div>
+            <div class="brick">🎬</div>
+            <div class="brick slot">+</div>
+            <div class="brick slot">+</div>
+            <div class="brick">🧪</div>
+            <div class="brick">❓</div>
+            <div class="brick">📊</div>
+            <div class="brick slot">+</div>
+            <div class="brick">🔤</div>
           </div>
-          <div class="mystery-lock">
-            <span class="lock-icon">🔐</span>
-            <span class="lock-label" data-i18n="mystery-label">Reveal coming soon</span>
+          <div class="blocks-legend">
+            <span class="legend-item"><span class="legend-swatch owned"></span><span data-i18n="legend-owned">You own these — free</span></span>
+            <span class="legend-item"><span class="legend-swatch missing"></span><span data-i18n="legend-missing">Missing — buy once</span></span>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="section-inner">
+      <p class="section-label" data-i18n="steps-label">How It Works</p>
+      <h2 class="section-title" data-i18n="steps-title">Three steps. That's it.</h2>
+      <p class="section-sub" data-i18n="steps-sub">
+        No subscription, no licence to renew, no developer required.
+      </p>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-badge">1</div>
+          <div class="step-title" data-i18n="step1-title">Browse the store</div>
+          <p class="step-desc" data-i18n="step1-desc">Look through the lesson material and open anything you like. You see straight away which blocks it uses — and which of those you already own.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-badge">2</div>
+          <div class="step-title" data-i18n="step2-title">Pay only for what you're missing</div>
+          <p class="step-desc" data-i18n="step2-desc">Own every block? The material is free. Missing a few? You buy just those, once. They stay yours for every lesson you open afterwards.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-badge">3</div>
+          <div class="step-title" data-i18n="step3-title">Teach it, adapt it, pass it on</div>
+          <p class="step-desc" data-i18n="step3-desc">Rearrange it, swap an exercise, make it yours. Send your version to a colleague — with the same blocks, it opens for them at no cost.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI / VIBE CODING -->
+  <section class="ai-section" id="ai">
+    <div class="section-inner">
+      <p class="section-label" data-i18n="ai-label">Why Now</p>
+      <h2 class="section-title" data-i18n="ai-title">In the age of AI, structure is the scarce thing.</h2>
+      <p class="section-sub" data-i18n="ai-sub">
+        AI can throw something together in minutes. That is exactly why the real problem has shifted: not making material, but sharing, maintaining and adapting it.
+      </p>
+      <div class="ai-compare">
+        <div class="ai-card bad">
+          <h3 data-i18n="ai-bad-title">Vibe-coded material</h3>
+          <ul class="ai-list">
+            <li data-i18n="ai-bad-1">Built fast, but every piece is one-of-a-kind.</li>
+            <li data-i18n="ai-bad-2">Nobody can reuse a part of it without rebuilding it.</li>
+            <li data-i18n="ai-bad-3">Changing one exercise means touching the whole thing.</li>
+            <li data-i18n="ai-bad-4">Six months on, no one dares to maintain it.</li>
+          </ul>
+        </div>
+        <div class="ai-card good">
+          <h3 data-i18n="ai-good-title">Block-based material</h3>
+          <ul class="ai-list">
+            <li data-i18n="ai-good-1">Every lesson uses the same, predictable structure.</li>
+            <li data-i18n="ai-good-2">Any block, chapter or course can be handed over as-is.</li>
+            <li data-i18n="ai-good-3">Swap one block without disturbing the rest.</li>
+            <li data-i18n="ai-good-4">Material that still works — and still improves — years later.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -688,7 +1048,7 @@
   <section class="hints-section" id="features">
     <div class="hints-inner">
       <p class="section-label" style="margin-bottom:16px;" data-i18n="hints-label">What to Expect</p>
-      <h2 class="section-title" style="margin-bottom:60px;" data-i18n="hints-title">Built different. From the ground up.</h2>
+      <h2 class="section-title" style="margin-bottom:60px;" data-i18n="hints-title">Built different. From the block up.</h2>
       <div class="hints-grid">
         <div class="hint-item">
           <div class="hint-number">01</div>
@@ -703,7 +1063,7 @@
         <div class="hint-item">
           <div class="hint-number">03</div>
           <div class="hint-label" data-i18n="hint3-title">Costs that go down over time</div>
-          <p class="hint-desc" data-i18n="hint3-desc">Built on a model where costs decrease the more you use it — the opposite of everything else.</p>
+          <p class="hint-desc" data-i18n="hint3-desc">The more blocks you own, the more material in the store is simply free to you. The opposite of a subscription.</p>
         </div>
         <div class="hint-item">
           <div class="hint-number">04</div>
@@ -711,6 +1071,35 @@
           <p class="hint-desc" data-i18n="hint4-desc">Interactive animations that communicate through visuals — reaching learners across languages.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- LIVE PROTOTYPE -->
+  <section class="demo-section" id="demo">
+    <div class="demo-card">
+      <span class="demo-eyebrow" data-i18n="demo-eyebrow">✦ It already works</span>
+      <h2 class="demo-title" data-i18n="demo-title">This isn't a mockup. It's a working prototype.</h2>
+      <p class="demo-body" data-i18n="demo-body">
+        Open real interactive lessons in your browser — hold-to-pour titration, a live epidemic you steer, drug flowing through the body as fluid. See the concept in action: own the blocks, and the lesson is yours for free.
+      </p>
+      <div class="demo-stats">
+        <div class="demo-stat">
+          <div class="demo-stat-num">14</div>
+          <div class="demo-stat-label" data-i18n="demo-stat1">interactive lessons</div>
+        </div>
+        <div class="demo-stat">
+          <div class="demo-stat-num">100%</div>
+          <div class="demo-stat-label" data-i18n="demo-stat2">in the browser</div>
+        </div>
+        <div class="demo-stat">
+          <div class="demo-stat-num">€0</div>
+          <div class="demo-stat-label" data-i18n="demo-stat3">to try it out</div>
+        </div>
+      </div>
+      <!-- href + label are set from PROTOTYPE_URL in the script below.
+           Empty URL → a non-clickable "coming soon" state ships instead of a dead link. -->
+      <a id="demo-cta" class="demo-cta" data-disabled="true" data-i18n="demo-cta-soon">Live demo — coming soon</a>
+      <p class="demo-note" data-i18n="demo-note">No install, no account. Free lessons open instantly.</p>
     </div>
   </section>
 
@@ -804,7 +1193,7 @@
           <div class="question">
             <label for="captcha">
               <span data-i18n="label-captcha-prefix">Quick check — what is</span>
-              <span id="captcha-question" style="color:var(--gold);font-weight:700;margin:0 5px;"></span>?
+              <span id="captcha-question" style="color:var(--gold-ink);font-weight:700;margin:0 5px;"></span>?
             </label>
             <input type="text" id="captcha" name="captcha" autocomplete="off"
               placeholder="Type the answer..." data-i18n-placeholder="placeholder-captcha"
@@ -826,19 +1215,38 @@
   </footer>
 
 <script>
+  // ─────────────────────────────────────────────────────────────
+  //  Live prototype link — SET THIS ONE VALUE when the Model Studio
+  //  app is hosted (e.g. 'https://app.modelstudio.io').
+  //  Leave it '' and the demo button shows a "coming soon" state
+  //  instead of a dead link. Everything else wires up automatically.
+  // ─────────────────────────────────────────────────────────────
+  var PROTOTYPE_URL = '/modelstudio/';
+
   var currentLang = 'en';
 
   var translations = {
     en: {
       'page-title': 'NikkelSoft – Model Studio',
       'nav-cta': 'Get Early Access',
+      'nav-demo': 'Live demo',
       'hero-badge': 'Coming Soon · Model Studio',
-      'hero-h1a': 'Interactive learning',
-      'hero-h1b': 'is about to change.',
-      'hero-sub': "We're building something that will make high-quality interactive learning accessible and affordable for every teacher and learner on the planet.",
+      'hero-h1a': 'Learning material,',
+      'hero-h1b': 'built from blocks.',
+      'hero-sub': "Browse the store and pick the lesson you need. Already own the blocks it's built from? It's yours for free. Missing a few? Buy those once — and keep them forever.",
       'hero-cta-primary': 'Get Early Access — It\'s Free',
       'hero-cta-secondary': 'Learn More',
       'hero-scroll': 'Scroll',
+      'mission-label': "What We're Building For",
+      'mission-title': 'Better, more sustainable, more affordable.',
+      'mission-sub': 'Teachers and schools that want to make their own learning material need more than good intentions — they need a foundation that makes sharing and adapting effortless. That foundation is what we build.',
+      'mission1-word': 'Better',
+      'mission1-desc': 'Every teacher can add, adapt or remove parts of a lesson. Not one approach forced on everyone — room for different teachers with different learners.',
+      'mission2-word': 'More sustainable',
+      'mission2-desc': 'Material that lasts, because any single part can be replaced without rebuilding the whole. Improvements accumulate instead of expiring.',
+      'mission3-word': 'More affordable',
+      'mission3-desc': "The material itself is free. You pay once for the blocks it's built from — not a licence per student, per subject, every single year.",
+      'mission-quote': 'A brilliant lesson from a teacher in one corner of the country should be <strong>directly usable</strong> by a colleague in the other — without a rebuild, without a negotiation, without a publisher in between.',
       'problem-label': 'The Problem',
       'problem-title': 'Interactive learning is broken.',
       'problem-sub': 'Creating and sharing great learning content today means fighting against fragmented tools, spiralling costs, and high technical barriers.',
@@ -848,26 +1256,60 @@
       'pain2-desc': 'Your content is trapped on one platform. Adapting, repurposing, or sharing it elsewhere is cumbersome and costly.',
       'pain3-title': 'Too technical for most',
       'pain3-desc': "Creating truly interactive content requires specialist skills that teachers and educators simply shouldn't need.",
-      'teaser-label': 'The Solution',
-      'teaser-title-a': 'One platform.',
-      'teaser-title-b': 'Every device. Every learner.',
-      'teaser-body': "We're working on something fundamentally different. Not another tool to add to your stack — a new way to think about how interactive learning content is created, shared, and experienced.",
-      'pill1': 'Affordable',
-      'pill2': 'Device independent',
-      'pill3': 'No coding needed',
-      'pill4': 'Create & share',
-      'pill5': 'Worldwide',
-      'mystery-label': 'Reveal coming soon',
+      'teaser-label': 'The Concept',
+      'teaser-title-a': 'You pay for bricks.',
+      'teaser-title-b': 'Never for the drawing.',
+      'teaser-body': "Think of a LEGO set. There's the building instruction, and there are the bricks. Hand the instruction to a friend and — if they have the right bricks — they can build the same house or race car themselves. If a few bricks are missing, they buy just those.",
+      'teaser-body2': "Model Studio works exactly like that. Lesson material is the instruction: always free. The interactive blocks it's built from are the bricks: you buy each one once, and it's yours for every lesson you ever open.",
+      'pill1': 'Material is free',
+      'pill2': 'Blocks bought once',
+      'pill3': 'No subscription',
+      'pill4': 'No coding needed',
+      'pill5': 'Share with anyone',
+      'blocks-title': 'One lesson · 9 blocks',
+      'legend-owned': 'You own these — free',
+      'legend-missing': 'Missing — buy once',
+      'steps-label': 'How It Works',
+      'steps-title': "Three steps. That's it.",
+      'steps-sub': 'No subscription, no licence to renew, no developer required.',
+      'step1-title': 'Browse the store',
+      'step1-desc': 'Look through the lesson material and open anything you like. You see straight away which blocks it uses — and which of those you already own.',
+      'step2-title': "Pay only for what you're missing",
+      'step2-desc': 'Own every block? The material is free. Missing a few? You buy just those, once. They stay yours for every lesson you open afterwards.',
+      'step3-title': 'Teach it, adapt it, pass it on',
+      'step3-desc': 'Rearrange it, swap an exercise, make it yours. Send your version to a colleague — with the same blocks, it opens for them at no cost.',
+      'ai-label': 'Why Now',
+      'ai-title': 'In the age of AI, structure is the scarce thing.',
+      'ai-sub': 'AI can throw something together in minutes. That is exactly why the real problem has shifted: not making material, but sharing, maintaining and adapting it.',
+      'ai-bad-title': 'Vibe-coded material',
+      'ai-bad-1': 'Built fast, but every piece is one-of-a-kind.',
+      'ai-bad-2': 'Nobody can reuse a part of it without rebuilding it.',
+      'ai-bad-3': 'Changing one exercise means touching the whole thing.',
+      'ai-bad-4': 'Six months on, no one dares to maintain it.',
+      'ai-good-title': 'Block-based material',
+      'ai-good-1': 'Every lesson uses the same, predictable structure.',
+      'ai-good-2': 'Any block, chapter or course can be handed over as-is.',
+      'ai-good-3': 'Swap one block without disturbing the rest.',
+      'ai-good-4': 'Material that still works — and still improves — years later.',
       'hints-label': 'What to Expect',
-      'hints-title': 'Built different. From the ground up.',
+      'hints-title': 'Built different. From the block up.',
       'hint1-title': 'Create once, use everywhere',
       'hint1-desc': 'Your content works on any device without rebuilding or adapting it each time.',
       'hint2-title': 'No account needed to learn',
       'hint2-desc': 'Learners can access content instantly. No sign-ups, no subscriptions, no barriers.',
       'hint3-title': 'Costs that go down over time',
-      'hint3-desc': 'Built on a model where costs decrease the more you use it — the opposite of everything else.',
+      'hint3-desc': 'The more blocks you own, the more material in the store is simply free to you. The opposite of a subscription.',
       'hint4-title': 'Visual learning, no language barrier',
       'hint4-desc': 'Interactive animations that communicate through visuals — reaching learners across languages.',
+      'demo-eyebrow': '✦ It already works',
+      'demo-title': "This isn't a mockup. It's a working prototype.",
+      'demo-body': 'Open real interactive lessons in your browser — hold-to-pour titration, a live epidemic you steer, drug flowing through the body as fluid. See the concept in action: own the blocks, and the lesson is yours for free.',
+      'demo-stat1': 'interactive lessons',
+      'demo-stat2': 'in the browser',
+      'demo-stat3': 'to try it out',
+      'demo-cta-live': 'Try the live prototype',
+      'demo-cta-soon': 'Live demo — coming soon',
+      'demo-note': 'No install, no account. Free lessons open instantly.',
       'form-label': 'Early Access',
       'form-title': 'Be the first to experience it.',
       'form-sub': 'Help us shape Model Studio. Answer a few questions and you\'ll be first in line for free access when we launch.',
@@ -911,13 +1353,24 @@
     nl: {
       'page-title': 'NikkelSoft – Model Studio',
       'nav-cta': 'Vroege toegang',
+      'nav-demo': 'Live demo',
       'hero-badge': 'Binnenkort · Model Studio',
-      'hero-h1a': 'Interactief leren',
-      'hero-h1b': 'staat op het punt te veranderen.',
-      'hero-sub': 'We bouwen iets dat hoogwaardig interactief leren toegankelijk en betaalbaar maakt voor elke leraar en leerling ter wereld.',
+      'hero-h1a': 'Lesmateriaal,',
+      'hero-h1b': 'gebouwd uit blokken.',
+      'hero-sub': 'Blader door de store en kies het lesmateriaal dat je nodig hebt. Heb je de blokken waaruit het is opgebouwd al? Dan is het gratis. Mis je er een paar? Die koop je één keer — en houd je voor altijd.',
       'hero-cta-primary': 'Vroege toegang — Gratis',
       'hero-cta-secondary': 'Meer weten',
       'hero-scroll': 'Scroll',
+      'mission-label': 'Waar we het voor bouwen',
+      'mission-title': 'Beter, duurzamer en goedkoper.',
+      'mission-sub': 'Leraren en scholen die hun eigen lesmateriaal willen maken, hebben meer nodig dan goede bedoelingen — ze hebben een fundament nodig dat delen en aanpassen moeiteloos maakt. Dat fundament bouwen wij.',
+      'mission1-word': 'Beter',
+      'mission1-desc': 'Elke leraar kan onderdelen van een les toevoegen, aanpassen of verwijderen. Niet één aanpak die iedereen wordt opgelegd — ruimte voor verschillende leraren met verschillende leerlingen.',
+      'mission2-word': 'Duurzamer',
+      'mission2-desc': 'Materiaal dat meegaat, doordat elk los onderdeel vervangen kan worden zonder het geheel opnieuw te bouwen. Verbeteringen stapelen zich op in plaats van te verlopen.',
+      'mission3-word': 'Goedkoper',
+      'mission3-desc': 'Het materiaal zelf is gratis. Je betaalt eenmalig voor de blokken waaruit het bestaat — geen licentie per leerling, per vak, elk jaar opnieuw.',
+      'mission-quote': 'Een briljante les van een leraar in de ene hoek van het land hoort <strong>direct bruikbaar</strong> te zijn voor een collega in de andere — zonder herbouw, zonder onderhandeling, zonder uitgever ertussen.',
       'problem-label': 'Het Probleem',
       'problem-title': 'Interactief leren is stukgebroken.',
       'problem-sub': 'Goed lesmateriaal maken en delen betekent vandaag vechten tegen versnipperde tools, stijgende kosten en hoge technische drempels.',
@@ -927,26 +1380,60 @@
       'pain2-desc': 'Je content zit gevangen op één platform. Aanpassen, hergebruiken of elders delen is omslachtig en kostbaar.',
       'pain3-title': 'Te technisch voor de meesten',
       'pain3-desc': 'Écht interactieve content maken vereist gespecialiseerde vaardigheden die leraren en educatoren gewoonweg niet zouden moeten hebben.',
-      'teaser-label': 'De Oplossing',
-      'teaser-title-a': 'Één platform.',
-      'teaser-title-b': 'Elk apparaat. Elke leerling.',
-      'teaser-body': 'We werken aan iets fundamenteel anders. Niet nog een tool om aan je stapel toe te voegen — een nieuwe manier om te denken over hoe interactief leermateriaal wordt gemaakt, gedeeld en beleefd.',
-      'pill1': 'Betaalbaar',
-      'pill2': 'Apparaat-onafhankelijk',
-      'pill3': 'Geen code nodig',
-      'pill4': 'Maak & deel',
-      'pill5': 'Wereldwijd',
-      'mystery-label': 'Onthulling binnenkort',
+      'teaser-label': 'Het Concept',
+      'teaser-title-a': 'Je betaalt voor steentjes.',
+      'teaser-title-b': 'Nooit voor de tekening.',
+      'teaser-body': 'Denk aan een LEGO-doos. Je hebt de bouwtekening, en je hebt de steentjes. Geef die tekening aan een vriend en — als hij de juiste steentjes heeft — bouwt hij datzelfde huis of die raceauto gewoon zelf. Mist hij er een paar, dan koopt hij alleen die.',
+      'teaser-body2': 'Model Studio werkt precies zo. Lesmateriaal is de tekening: altijd gratis. De interactieve blokken waaruit het is opgebouwd zijn de steentjes: die koop je één keer, en ze zijn van jou bij elk lesmateriaal dat je daarna opent.',
+      'pill1': 'Materiaal is gratis',
+      'pill2': 'Blokken eenmalig',
+      'pill3': 'Geen abonnement',
+      'pill4': 'Geen code nodig',
+      'pill5': 'Deel met iedereen',
+      'blocks-title': 'Eén les · 9 blokken',
+      'legend-owned': 'Deze heb je — gratis',
+      'legend-missing': 'Ontbreekt — eenmalig kopen',
+      'steps-label': 'Hoe het werkt',
+      'steps-title': 'Drie stappen. Meer niet.',
+      'steps-sub': 'Geen abonnement, geen licentie om te verlengen, geen ontwikkelaar nodig.',
+      'step1-title': 'Blader door de store',
+      'step1-desc': 'Bekijk het lesmateriaal en open wat je aanspreekt. Je ziet meteen uit welke blokken het bestaat — en welke daarvan je al hebt.',
+      'step2-title': 'Betaal alleen wat je mist',
+      'step2-desc': 'Heb je alle blokken? Dan is het materiaal gratis. Mis je er een paar? Dan koop je alleen die, eenmalig. Ze blijven van jou bij al het materiaal dat je daarna opent.',
+      'step3-title': 'Geef les, pas aan, geef door',
+      'step3-desc': 'Zet het anders neer, vervang een oefening, maak het van jezelf. Stuur jouw versie naar een collega — met dezelfde blokken opent die voor hem zonder kosten.',
+      'ai-label': 'Waarom nu',
+      'ai-title': 'In het AI-tijdperk is structuur het schaarse goed.',
+      'ai-sub': 'AI zet in minuten iets in elkaar. Juist daarom is het echte probleem verschoven: niet het máken van materiaal, maar het delen, onderhouden en aanpassen ervan.',
+      'ai-bad-title': 'Vibe-coded materiaal',
+      'ai-bad-1': 'Snel gebouwd, maar elk stuk is een unicum.',
+      'ai-bad-2': 'Niemand kan er een deel van hergebruiken zonder het opnieuw te bouwen.',
+      'ai-bad-3': 'Eén oefening wijzigen betekent aan het geheel zitten.',
+      'ai-bad-4': 'Een half jaar later durft niemand het meer te onderhouden.',
+      'ai-good-title': 'Materiaal uit blokken',
+      'ai-good-1': 'Elke les gebruikt dezelfde, voorspelbare structuur.',
+      'ai-good-2': 'Elk blok, hoofdstuk of cursus is zó over te dragen.',
+      'ai-good-3': 'Vervang één blok zonder de rest te verstoren.',
+      'ai-good-4': 'Materiaal dat jaren later nog werkt — en nog steeds beter wordt.',
       'hints-label': 'Wat te verwachten',
-      'hints-title': 'Anders gebouwd. Van de grond af.',
+      'hints-title': 'Anders gebouwd. Vanaf het blok.',
       'hint1-title': 'Eenmalig maken, overal gebruiken',
       'hint1-desc': 'Je content werkt op elk apparaat zonder het elke keer opnieuw te bouwen of aan te passen.',
       'hint2-title': 'Geen account nodig om te leren',
       'hint2-desc': 'Leerlingen krijgen direct toegang tot inhoud. Geen aanmeldingen, geen abonnementen, geen drempels.',
       'hint3-title': 'Kosten die dalen in de tijd',
-      'hint3-desc': 'Gebouwd op een model waarbij kosten dalen naarmate je het meer gebruikt — het tegenovergestelde van alles andere.',
+      'hint3-desc': 'Hoe meer blokken je bezit, hoe meer materiaal in de store simpelweg gratis voor je is. Het tegenovergestelde van een abonnement.',
       'hint4-title': 'Visueel leren, geen taalbarrière',
       'hint4-desc': 'Interactieve animaties die communiceren via beelden — bereiken leerlingen over alle talen heen.',
+      'demo-eyebrow': '✦ Het werkt al',
+      'demo-title': 'Dit is geen mockup. Het is een werkend prototype.',
+      'demo-body': 'Open echte interactieve lessen in je browser — titratie waarbij je zelf giet, een epidemie die je live bijstuurt, een medicijn dat als vloeistof door het lichaam stroomt. Zie het concept in actie: heb je de blokken, dan is de les gratis.',
+      'demo-stat1': 'interactieve lessen',
+      'demo-stat2': 'in de browser',
+      'demo-stat3': 'om te proberen',
+      'demo-cta-live': 'Probeer het live prototype',
+      'demo-cta-soon': 'Live demo — binnenkort',
+      'demo-note': 'Geen installatie, geen account. Gratis lessen openen direct.',
       'form-label': 'Vroege Toegang',
       'form-title': 'Wees de eerste die het ervaart.',
       'form-sub': 'Help ons Model Studio vormgeven. Beantwoord een paar vragen en je staat als eerste in de rij voor gratis toegang bij de lancering.',
@@ -1012,6 +1499,28 @@
     document.querySelectorAll('.lang-btn').forEach(function(btn) {
       btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
     });
+
+    // Re-assert the demo CTA state (setLanguage may have just reset its label).
+    applyPrototypeLink();
+  }
+
+  // Turn the demo button into a real link once PROTOTYPE_URL is set; otherwise
+  // leave the "coming soon" state so nothing ships as a dead link.
+  function applyPrototypeLink() {
+    var cta = document.getElementById('demo-cta');
+    if (!cta) return;
+    if (PROTOTYPE_URL) {
+      cta.setAttribute('href', PROTOTYPE_URL);
+      cta.setAttribute('target', '_blank');
+      cta.setAttribute('rel', 'noopener');
+      cta.removeAttribute('data-disabled');
+      cta.textContent = translations[currentLang]['demo-cta-live'];
+    } else {
+      cta.removeAttribute('href');
+      cta.removeAttribute('target');
+      cta.setAttribute('data-disabled', 'true');
+      cta.textContent = translations[currentLang]['demo-cta-soon'];
+    }
   }
 
   var captchaAnswer = 0;

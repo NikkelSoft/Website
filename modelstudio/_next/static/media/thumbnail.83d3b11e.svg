@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EAF4FB"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+
+  <!-- Syringe -->
+  <g transform="translate(70 96) rotate(-8)" stroke="#0966AA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="#FFFFFF">
+    <rect x="60" y="30" width="150" height="44" rx="8"/>
+    <line x1="90" y1="18" x2="90" y2="86"/>
+    <path d="M210 52 h70" />
+    <path d="M280 52 h44" stroke-width="6"/>
+    <line x1="60" y1="52" x2="18" y2="52"/>
+    <line x1="18" y1="34" x2="18" y2="70"/>
+    <path d="M120 52 h60" stroke="#8EC5EC" stroke-width="24"/>
+  </g>
+
+  <!-- Time-to-intubation comparison bars -->
+  <text x="70" y="250" font-family="Verdana, sans-serif" font-size="24" font-weight="700" fill="#151619">Time to intubation</text>
+
+  <rect x="70" y="272" width="470" height="40" rx="10" fill="#CBD8E2"/>
+  <text x="86" y="299" font-family="Verdana, sans-serif" font-size="20" font-weight="700" fill="#465562">No priming</text>
+
+  <rect x="70" y="332" width="270" height="40" rx="10" fill="#0966AA"/>
+  <text x="86" y="359" font-family="Verdana, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">With priming</text>
+  <path d="M356 352 l26 0 m-10 -9 l10 9 l-10 9" stroke="#0966AA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="392" y="359" font-family="Verdana, sans-serif" font-size="20" font-weight="700" fill="#0966AA">faster</text>
+
+  <!-- Title -->
+  <text x="70" y="426" font-family="Verdana, sans-serif" font-size="30" font-weight="700" fill="#0966AA">The Priming Principle</text>
+</svg>
