@@ -71,8 +71,7 @@ if (!empty($_POST["website"])) {
 }
 
 $requiredFields = [
-    "name", "email",
-    "q1","q2","q3","q4","q5","q7","q8","q9"
+    "name", "email", "message"
 ];
 
 $missing = [];
@@ -95,44 +94,24 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 }
 
 $name = clean($_POST["name"]);
-
-// ── Build Q&A block ─────────────────────────────────────
-
-$questions = [
-    1  => "What is your role — and in what context do you work or learn?",
-    2  => "What types of interactive learning content do you currently use or create, and which do you find most effective?",
-    3  => "Which tools or platforms do you currently use for interactive learning?",
-    4  => "What are your biggest frustrations with your current tools?",
-    5  => "How many separate tools or subscriptions do you rely on, and what does this cost you per year?",
-    6  => "How do your learners access interactive content, and what barriers get in the way?",
-    7  => "If you could design your ideal interactive learning tool from scratch, what would it look like?",
-    8  => "Would you want to create and share — or even sell — your own interactive learning material?",
-    9  => "How would you prefer to pay for a tool like this?",
-    10 => "Would you be willing to financially support the development of Model Studio?",
-    11 => "Anything else you'd like to share?",
-];
+// Message is free text — keep line breaks, just trim.
+$message = trim((string)$_POST["message"]);
 
 $sep = str_repeat("-", 56);
-$qaLines = [];
-for ($i = 1; $i <= 11; $i++) {
-    $qaLines[] = "Q$i. " . $questions[$i];
-    $qaLines[] = "A:  " . trim(clean($_POST["q$i"]));
-    $qaLines[] = "";
-}
-$qaBlock = implode("\n", $qaLines);
 
 // ── Admin notification ───────────────────────────────────
 
 $adminBody = implode("\n", [
-    "New Model Studio validation submission",
+    "New Model Studio early-access / contact message",
     $sep,
     "Name:  $name",
     "Email: $email",
     "",
-    $qaBlock,
+    "Message:",
+    $message,
 ]);
 
-$sentAdmin = sendMail(ADMIN_TO, "Eric Nikkelen", "Model Studio – New Validation Submission", $adminBody);
+$sentAdmin = sendMail(ADMIN_TO, "Eric Nikkelen", "Model Studio – New Early-Access Message", $adminBody);
 
 // ── Mailing list ─────────────────────────────────────────
 $csvFile = __DIR__ . '/data/mailinglist.csv';
@@ -151,16 +130,15 @@ if ($fh) {
 $confirmBody = implode("\n", [
     "Hi $name,",
     "",
-    "Thank you for sharing your experience with us.",
-    "Your input directly shapes what we build in Model Studio.",
+    "Thanks for reaching out about Model Studio.",
     "",
     "You're now on the early access list. We'll reach out personally",
     "when Model Studio is ready to launch — no spam, just the launch.",
     "",
-    "Below is a copy of your answers for your own reference.",
+    "Below is a copy of your message for your own reference.",
     "",
     $sep,
-    $qaBlock,
+    $message,
     $sep,
     "",
     "Have questions or thoughts to add? Just reply to this email.",
@@ -169,7 +147,7 @@ $confirmBody = implode("\n", [
     "NikkelSoft · modelstudio.io",
 ]);
 
-sendMail($email, $name, "Model Studio – Thank you for your input!", $confirmBody);
+sendMail($email, $name, "Model Studio – Thanks for your message!", $confirmBody);
 
 // ── Respond ──────────────────────────────────────────────
 

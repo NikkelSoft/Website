@@ -872,7 +872,7 @@
 
   <!-- HERO -->
   <section class="hero">
-    <span class="hero-badge" data-i18n="hero-badge">Coming Soon</span>
+    <span class="hero-badge" data-i18n="hero-badge">Live demo · Model Studio</span>
     <h1><span data-i18n="hero-h1a">Learning material,</span><br/><em data-i18n="hero-h1b">built from blocks.</em></h1>
     <p class="hero-sub" data-i18n="hero-sub">
       Browse the store and pick the lesson you need. Already own the blocks it's built from? It's yours for free. Missing a few? Buy those once — and keep them forever.
@@ -952,7 +952,7 @@
           Think of a LEGO set. There's the building instruction, and there are the bricks. Hand the instruction to a friend and — if they have the right bricks — they can build the same house or race car themselves. If a few bricks are missing, they buy just those.
         </p>
         <p class="teaser-body" data-i18n="teaser-body2">
-          Model Studio works exactly like that. Lesson material is the instruction: always free. The interactive blocks it's built from are the bricks: you buy each one once, and it's yours for every lesson you ever open.
+          Model Studio works exactly like that. Lesson material is the instruction: always free. The interactive blocks it's built from — in the app they're called models — are the bricks: you buy each one once, and it's yours for every lesson you ever open.
         </p>
         <div class="teaser-pills">
           <span class="pill" data-i18n="pill1">Material is free</span>
@@ -1077,14 +1077,14 @@
   <!-- LIVE PROTOTYPE -->
   <section class="demo-section" id="demo">
     <div class="demo-card">
-      <span class="demo-eyebrow" data-i18n="demo-eyebrow">✦ It already works</span>
-      <h2 class="demo-title" data-i18n="demo-title">This isn't a mockup. It's a working prototype.</h2>
+      <span class="demo-eyebrow" data-i18n="demo-eyebrow">✦ Live now</span>
+      <h2 class="demo-title" data-i18n="demo-title">Not a mockup. The real thing — live in your browser.</h2>
       <p class="demo-body" data-i18n="demo-body">
-        Open real interactive lessons in your browser — hold-to-pour titration, a live epidemic you steer, drug flowing through the body as fluid. See the concept in action: own the blocks, and the lesson is yours for free.
+        This is the actual Model Studio demo, running right here. Open real interactive lessons — hold-to-pour titration, a live epidemic you steer, a drug flowing through the body as fluid. Buy a model once and it's yours to reuse; own the models a lesson needs and that lesson is free. There's even an AI that builds a new lesson page by page.
       </p>
       <div class="demo-stats">
         <div class="demo-stat">
-          <div class="demo-stat-num">14</div>
+          <div class="demo-stat-num">15</div>
           <div class="demo-stat-label" data-i18n="demo-stat1">interactive lessons</div>
         </div>
         <div class="demo-stat">
@@ -1093,13 +1093,13 @@
         </div>
         <div class="demo-stat">
           <div class="demo-stat-num">€0</div>
-          <div class="demo-stat-label" data-i18n="demo-stat3">to try it out</div>
+          <div class="demo-stat-label" data-i18n="demo-stat3">to explore</div>
         </div>
       </div>
       <!-- href + label are set from PROTOTYPE_URL in the script below.
            Empty URL → a non-clickable "coming soon" state ships instead of a dead link. -->
-      <a id="demo-cta" class="demo-cta" data-disabled="true" data-i18n="demo-cta-soon">Live demo — coming soon</a>
-      <p class="demo-note" data-i18n="demo-note">No install, no account. Free lessons open instantly.</p>
+      <a id="demo-cta" class="demo-cta" data-disabled="true" data-i18n="demo-cta-soon">Open the live demo</a>
+      <p class="demo-note" data-i18n="demo-note">No install, no account. Free lessons open instantly; nothing is ever charged.</p>
     </div>
   </section>
 
@@ -1110,13 +1110,13 @@
         <p class="section-label" data-i18n="form-label">Early Access</p>
         <h2 class="section-title" data-i18n="form-title">Be the first to experience it.</h2>
         <p class="section-sub" style="margin:0 auto;" data-i18n="form-sub">
-          Help us shape Model Studio. Answer a few questions and you'll be first in line for free access when we launch.
+          Leave your details and a short message. You'll be first in line for free access at launch — and we'll personally answer anything you ask.
         </p>
       </div>
       <div class="form-card">
 
         <div class="form-intro" data-i18n="form-intro">
-          ✦ &nbsp;Complete this form and you'll receive free early access to Model Studio at launch. Your answers directly shape what we build.
+          ✦ &nbsp;Drop us a line and you'll receive free early access to Model Studio at launch.
         </div>
 
         <form id="validationForm" action="submit-validation.php" method="POST" onsubmit="return validateForm();">
@@ -1132,58 +1132,8 @@
           </div>
 
           <div class="question">
-            <label for="q1" data-i18n="label-q1">1. What is your role — and in what context do you work or learn?</label>
-            <textarea id="q1" name="q1" placeholder="e.g. teacher, student, content creator, developer — what subject or field, and at what level?" data-i18n-placeholder="placeholder-q1"></textarea>
-          </div>
-
-          <div class="question">
-            <label for="q2" data-i18n="label-q2">2. What types of interactive learning content do you currently use or create, and which do you find most effective?</label>
-            <textarea id="q2" name="q2" placeholder="e.g. videos, quizzes, simulations, presentations — what actually engages your learners?" data-i18n-placeholder="placeholder-q2"></textarea>
-          </div>
-
-          <div class="question">
-            <label for="q3" data-i18n="label-q3">3. Which tools or platforms do you currently use for interactive learning?</label>
-            <textarea id="q3" name="q3" placeholder="List the tools, apps, or platforms you use regularly..." data-i18n-placeholder="placeholder-q3"></textarea>
-          </div>
-
-          <div class="question">
-            <label for="q4" data-i18n="label-q4">4. What are your biggest frustrations with your current tools?</label>
-            <textarea id="q4" name="q4" placeholder="What forces you to work around them, or drives you to look for better alternatives?" data-i18n-placeholder="placeholder-q4"></textarea>
-          </div>
-
-          <div class="question">
-            <label for="q5" data-i18n="label-q5">5. How many separate tools or subscriptions do you rely on, and what does this cost you per year?</label>
-            <textarea id="q5" name="q5" placeholder="Include licenses, subscriptions, add-ons — and the time cost of managing them all..." data-i18n-placeholder="placeholder-q5"></textarea>
-          </div>
-
-          <div class="question">
-            <label for="q6" data-i18n="label-q6">6. How do your learners access interactive content, and what barriers get in the way?</label>
-            <textarea id="q6" name="q6" placeholder="e.g. device limitations, required logins, slow load times, no internet access, accessibility needs..." data-i18n-placeholder="placeholder-q6" data-optional="true"></textarea>
-          </div>
-
-          <div class="question">
-            <label for="q7" data-i18n="label-q7">7. If you could design your ideal interactive learning tool from scratch, what would it look like?</label>
-            <textarea id="q7" name="q7" placeholder="Describe the features, workflow, or experience that would matter most to you..." data-i18n-placeholder="placeholder-q7"></textarea>
-          </div>
-
-          <div class="question">
-            <label for="q8" data-i18n="label-q8">8. Would you want to create and share — or even sell — your own interactive learning material?</label>
-            <textarea id="q8" name="q8" placeholder="What would make it worthwhile? What would you need in terms of reach, revenue, or recognition?" data-i18n-placeholder="placeholder-q8"></textarea>
-          </div>
-
-          <div class="question">
-            <label for="q9" data-i18n="label-q9">9. How would you prefer to pay for a tool like this?</label>
-            <textarea id="q9" name="q9" placeholder="Monthly subscription, pay-per-use, or buy once and benefit forever — what feels fair for the value you'd get?" data-i18n-placeholder="placeholder-q9"></textarea>
-          </div>
-
-          <div class="question">
-            <label for="q10" data-i18n="label-q10">10. Would you be willing to financially support the development of Model Studio?</label>
-            <textarea id="q10" name="q10" placeholder="e.g. as an early backer or through crowdfunding — in exchange for lifetime access, early features, or extended benefits..." data-i18n-placeholder="placeholder-q10" data-optional="true"></textarea>
-          </div>
-
-          <div class="question">
-            <label for="q11" data-i18n="label-q11">11. Anything else you'd like to share?</label>
-            <textarea id="q11" name="q11" placeholder="A use case, a wish, or a frustration we haven't asked about yet..." data-i18n-placeholder="placeholder-q11" data-optional="true"></textarea>
+            <label for="message" data-i18n="label-message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us who you are and what you'd like — a question, a use case, or just 'keep me posted'." data-i18n-placeholder="placeholder-message"></textarea>
           </div>
 
           <!-- Honeypot: hidden from humans, bots fill it in -->
@@ -1200,7 +1150,7 @@
               style="max-width:180px;" />
           </div>
 
-          <button type="submit" data-i18n="button-submit">Submit &amp; Get Early Access</button>
+          <button type="submit" data-i18n="button-submit">Send &amp; Get Early Access</button>
           <p class="form-note" data-i18n="form-note">Your email is used only to notify you when Model Studio launches.</p>
 
         </form>
@@ -1216,10 +1166,10 @@
 
 <script>
   // ─────────────────────────────────────────────────────────────
-  //  Live prototype link — SET THIS ONE VALUE when the Model Studio
-  //  app is hosted (e.g. 'https://app.modelstudio.io').
-  //  Leave it '' and the demo button shows a "coming soon" state
-  //  instead of a dead link. Everything else wires up automatically.
+  //  Live demo link. The real Model Studio demo ships with this site
+  //  as a static export under /modelstudio/, so this points there.
+  //  (Set to '' for a non-clickable "coming soon" state; set to a
+  //  full URL to point elsewhere. Everything else wires up here.)
   // ─────────────────────────────────────────────────────────────
   var PROTOTYPE_URL = '/modelstudio/';
 
@@ -1230,7 +1180,7 @@
       'page-title': 'NikkelSoft – Model Studio',
       'nav-cta': 'Get Early Access',
       'nav-demo': 'Live demo',
-      'hero-badge': 'Coming Soon · Model Studio',
+      'hero-badge': 'Live demo · Model Studio',
       'hero-h1a': 'Learning material,',
       'hero-h1b': 'built from blocks.',
       'hero-sub': "Browse the store and pick the lesson you need. Already own the blocks it's built from? It's yours for free. Missing a few? Buy those once — and keep them forever.",
@@ -1260,7 +1210,7 @@
       'teaser-title-a': 'You pay for bricks.',
       'teaser-title-b': 'Never for the drawing.',
       'teaser-body': "Think of a LEGO set. There's the building instruction, and there are the bricks. Hand the instruction to a friend and — if they have the right bricks — they can build the same house or race car themselves. If a few bricks are missing, they buy just those.",
-      'teaser-body2': "Model Studio works exactly like that. Lesson material is the instruction: always free. The interactive blocks it's built from are the bricks: you buy each one once, and it's yours for every lesson you ever open.",
+      'teaser-body2': "Model Studio works exactly like that. Lesson material is the instruction: always free. The interactive blocks it's built from — in the app they're called models — are the bricks: you buy each one once, and it's yours for every lesson you ever open.",
       'pill1': 'Material is free',
       'pill2': 'Blocks bought once',
       'pill3': 'No subscription',
@@ -1301,60 +1251,40 @@
       'hint3-desc': 'The more blocks you own, the more material in the store is simply free to you. The opposite of a subscription.',
       'hint4-title': 'Visual learning, no language barrier',
       'hint4-desc': 'Interactive animations that communicate through visuals — reaching learners across languages.',
-      'demo-eyebrow': '✦ It already works',
-      'demo-title': "This isn't a mockup. It's a working prototype.",
-      'demo-body': 'Open real interactive lessons in your browser — hold-to-pour titration, a live epidemic you steer, drug flowing through the body as fluid. See the concept in action: own the blocks, and the lesson is yours for free.',
+      'demo-eyebrow': '✦ Live now',
+      'demo-title': 'Not a mockup. The real thing — live in your browser.',
+      'demo-body': "This is the actual Model Studio demo, running right here. Open real interactive lessons — hold-to-pour titration, a live epidemic you steer, a drug flowing through the body as fluid. Buy a model once and it's yours to reuse; own the models a lesson needs and that lesson is free. There's even an AI that builds a new lesson page by page.",
       'demo-stat1': 'interactive lessons',
       'demo-stat2': 'in the browser',
-      'demo-stat3': 'to try it out',
-      'demo-cta-live': 'Try the live prototype',
+      'demo-stat3': 'to explore',
+      'demo-cta-live': 'Open the live demo',
       'demo-cta-soon': 'Live demo — coming soon',
-      'demo-note': 'No install, no account. Free lessons open instantly.',
+      'demo-note': 'No install, no account. Free lessons open instantly; nothing is ever charged.',
       'form-label': 'Early Access',
       'form-title': 'Be the first to experience it.',
-      'form-sub': 'Help us shape Model Studio. Answer a few questions and you\'ll be first in line for free access when we launch.',
-      'form-intro': '✦  Complete this form and you\'ll receive free early access to Model Studio at launch. Your answers directly shape what we build.',
+      'form-sub': 'Leave your details and a short message. You\'ll be first in line for free access at launch — and we\'ll personally answer anything you ask.',
+      'form-intro': '✦  Drop us a line and you\'ll receive free early access to Model Studio at launch.',
       'label-name': 'Name',
       'label-email': 'Email',
-      'label-q1': '1. What is your role — and in what context do you work or learn?',
-      'label-q2': '2. What types of interactive learning content do you currently use or create, and which do you find most effective?',
-      'label-q3': '3. Which tools or platforms do you currently use for interactive learning?',
-      'label-q4': '4. What are your biggest frustrations with your current tools?',
-      'label-q5': '5. How many separate tools or subscriptions do you rely on, and what does this cost you per year?',
-      'label-q6': '6. How do your learners access interactive content, and what barriers get in the way? <span class="optional-tag">(optional)</span>',
-      'label-q7': '7. If you could design your ideal interactive learning tool from scratch, what would it look like?',
-      'label-q8': '8. Would you want to create and share — or even sell — your own interactive learning material?',
-      'label-q9': '9. How would you prefer to pay for a tool like this?',
-      'label-q10': '10. Would you be willing to financially support the development of Model Studio? <span class="optional-tag">(optional)</span>',
-      'label-q11': '11. Anything else you\'d like to share? <span class="optional-tag">(optional)</span>',
+      'label-message': 'Message',
       'label-captcha-prefix': 'Quick check — what is',
       'placeholder-captcha': 'Type the answer...',
-      'button-submit': 'Submit & Get Early Access',
+      'button-submit': 'Send & Get Early Access',
       'form-note': 'Your email is used only to notify you when Model Studio launches.',
       'footer-text': '© 2026 NikkelSoft · Model Studio is coming.',
       'placeholder-name': 'Your name',
       'placeholder-email': 'Your email address',
-      'placeholder-q1': 'e.g. teacher, student, content creator, developer — what subject or field, and at what level?',
-      'placeholder-q2': 'e.g. videos, quizzes, simulations, presentations — what actually engages your learners?',
-      'placeholder-q3': 'List the tools, apps, or platforms you use regularly...',
-      'placeholder-q4': 'What forces you to work around them, or drives you to look for better alternatives?',
-      'placeholder-q5': 'Include licenses, subscriptions, add-ons — and the time cost of managing them all...',
-      'placeholder-q6': 'e.g. device limitations, required logins, slow load times, no internet access, accessibility needs...',
-      'placeholder-q7': 'Describe the features, workflow, or experience that would matter most to you...',
-      'placeholder-q8': 'What would make it worthwhile? What would you need in terms of reach, revenue, or recognition?',
-      'placeholder-q9': 'Monthly subscription, pay-per-use, or buy once and benefit forever — what feels fair for the value you\'d get?',
-      'placeholder-q10': 'e.g. as an early backer or through crowdfunding — in exchange for lifetime access, early features, or extended benefits...',
-      'placeholder-q11': 'A use case, a wish, or a frustration we haven\'t asked about yet...',
+      'placeholder-message': 'Tell us who you are and what you\'d like — a question, a use case, or just \'keep me posted\'.',
       'alert-captcha': 'That answer doesn\'t look right. Please solve the sum and try again.',
       'alert-name': 'Please enter your name.',
       'alert-email': 'Please enter your email address.',
-      'alert-questions': 'Please answer all questions before submitting.'
+      'alert-questions': 'Please leave a short message before sending.'
     },
     nl: {
       'page-title': 'NikkelSoft – Model Studio',
       'nav-cta': 'Vroege toegang',
       'nav-demo': 'Live demo',
-      'hero-badge': 'Binnenkort · Model Studio',
+      'hero-badge': 'Live demo · Model Studio',
       'hero-h1a': 'Lesmateriaal,',
       'hero-h1b': 'gebouwd uit blokken.',
       'hero-sub': 'Blader door de store en kies het lesmateriaal dat je nodig hebt. Heb je de blokken waaruit het is opgebouwd al? Dan is het gratis. Mis je er een paar? Die koop je één keer — en houd je voor altijd.',
@@ -1384,7 +1314,7 @@
       'teaser-title-a': 'Je betaalt voor steentjes.',
       'teaser-title-b': 'Nooit voor de tekening.',
       'teaser-body': 'Denk aan een LEGO-doos. Je hebt de bouwtekening, en je hebt de steentjes. Geef die tekening aan een vriend en — als hij de juiste steentjes heeft — bouwt hij datzelfde huis of die raceauto gewoon zelf. Mist hij er een paar, dan koopt hij alleen die.',
-      'teaser-body2': 'Model Studio werkt precies zo. Lesmateriaal is de tekening: altijd gratis. De interactieve blokken waaruit het is opgebouwd zijn de steentjes: die koop je één keer, en ze zijn van jou bij elk lesmateriaal dat je daarna opent.',
+      'teaser-body2': 'Model Studio werkt precies zo. Lesmateriaal is de tekening: altijd gratis. De interactieve blokken waaruit het is opgebouwd — in de app heten ze models — zijn de steentjes: die koop je één keer, en ze zijn van jou bij elk lesmateriaal dat je daarna opent.',
       'pill1': 'Materiaal is gratis',
       'pill2': 'Blokken eenmalig',
       'pill3': 'Geen abonnement',
@@ -1425,54 +1355,34 @@
       'hint3-desc': 'Hoe meer blokken je bezit, hoe meer materiaal in de store simpelweg gratis voor je is. Het tegenovergestelde van een abonnement.',
       'hint4-title': 'Visueel leren, geen taalbarrière',
       'hint4-desc': 'Interactieve animaties die communiceren via beelden — bereiken leerlingen over alle talen heen.',
-      'demo-eyebrow': '✦ Het werkt al',
-      'demo-title': 'Dit is geen mockup. Het is een werkend prototype.',
-      'demo-body': 'Open echte interactieve lessen in je browser — titratie waarbij je zelf giet, een epidemie die je live bijstuurt, een medicijn dat als vloeistof door het lichaam stroomt. Zie het concept in actie: heb je de blokken, dan is de les gratis.',
+      'demo-eyebrow': '✦ Nu live',
+      'demo-title': 'Geen mockup. Het echte werk — live in je browser.',
+      'demo-body': 'Dit is de echte Model Studio-demo, die hier draait. Open echte interactieve lessen — titratie waarbij je zelf giet, een epidemie die je live bijstuurt, een medicijn dat als vloeistof door het lichaam stroomt. Koop een model één keer en het is van jou om te hergebruiken; heb je de models die een les nodig heeft, dan is die les gratis. Er is zelfs een AI die pagina voor pagina een nieuwe les bouwt.',
       'demo-stat1': 'interactieve lessen',
       'demo-stat2': 'in de browser',
-      'demo-stat3': 'om te proberen',
-      'demo-cta-live': 'Probeer het live prototype',
+      'demo-stat3': 'om te verkennen',
+      'demo-cta-live': 'Open de live demo',
       'demo-cta-soon': 'Live demo — binnenkort',
-      'demo-note': 'Geen installatie, geen account. Gratis lessen openen direct.',
+      'demo-note': 'Geen installatie, geen account. Gratis lessen openen direct; er wordt nooit iets in rekening gebracht.',
       'form-label': 'Vroege Toegang',
       'form-title': 'Wees de eerste die het ervaart.',
-      'form-sub': 'Help ons Model Studio vormgeven. Beantwoord een paar vragen en je staat als eerste in de rij voor gratis toegang bij de lancering.',
-      'form-intro': '✦  Vul dit formulier in en je ontvangt gratis vroege toegang tot Model Studio bij de lancering. Jouw antwoorden bepalen direct wat we bouwen.',
+      'form-sub': 'Laat je gegevens en een kort bericht achter. Je staat als eerste in de rij voor gratis toegang bij de lancering — en we beantwoorden persoonlijk al je vragen.',
+      'form-intro': '✦  Stuur ons een bericht en je ontvangt gratis vroege toegang tot Model Studio bij de lancering.',
       'label-name': 'Naam',
       'label-email': 'E-mail',
-      'label-q1': '1. Wat is je rol — en in welke context werk of leer je?',
-      'label-q2': '2. Welke soorten interactief leermateriaal gebruik of maak je momenteel, en wat vind je het meest effectief?',
-      'label-q3': '3. Welke tools of platforms gebruik je momenteel voor interactief leren?',
-      'label-q4': '4. Wat zijn je grootste frustraties met je huidige tools?',
-      'label-q5': '5. Hoeveel afzonderlijke tools of abonnementen gebruik je, en wat kost dit je per jaar?',
-      'label-q6': '6. Hoe krijgen je leerlingen toegang tot interactieve content, en welke barrières staan er in de weg? <span class="optional-tag">(optioneel)</span>',
-      'label-q7': '7. Als je zelf je ideale interactieve leertool mocht ontwerpen, hoe zou die eruitzien?',
-      'label-q8': '8. Zou je je eigen interactief leermateriaal willen maken en delen — of zelfs verkopen?',
-      'label-q9': '9. Hoe zou je liever betalen voor een dergelijke tool?',
-      'label-q10': '10. Zou je bereid zijn om de ontwikkeling van Model Studio financieel te ondersteunen? <span class="optional-tag">(optioneel)</span>',
-      'label-q11': '11. Is er nog iets wat je wilt delen? <span class="optional-tag">(optioneel)</span>',
+      'label-message': 'Bericht',
       'label-captcha-prefix': 'Snelle check — hoeveel is',
       'placeholder-captcha': 'Typ het antwoord...',
-      'button-submit': 'Verstuur & ontvang vroege toegang',
+      'button-submit': 'Versturen & vroege toegang',
       'form-note': 'Je e-mailadres wordt alleen gebruikt om je te informeren wanneer Model Studio wordt gelanceerd.',
       'footer-text': '© 2026 NikkelSoft · Model Studio komt eraan.',
       'placeholder-name': 'Je naam',
       'placeholder-email': 'Je e-mailadres',
-      'placeholder-q1': 'Bijv. leraar, student, contentmaker, ontwikkelaar — welk vak of vakgebied, en op welk niveau?',
-      'placeholder-q2': 'Bijv. video\'s, quizzen, simulaties, presentaties — wat spreekt je leerlingen echt aan?',
-      'placeholder-q3': 'Noem de tools, apps of platforms die je regelmatig gebruikt...',
-      'placeholder-q4': 'Wat dwingt je tot omwegen, of zorgt ervoor dat je op zoek gaat naar betere alternatieven?',
-      'placeholder-q5': 'Neem licenties, abonnementen, add-ons mee — en de tijdkosten van het beheer ervan...',
-      'placeholder-q6': 'Bijv. apparaatbeperkingen, verplichte logins, laadtijden, geen internet, toegankelijkheidsbehoeften...',
-      'placeholder-q7': 'Beschrijf de functies, werkwijze of ervaring die voor jou het belangrijkst zouden zijn...',
-      'placeholder-q8': 'Wat zou het de moeite waard maken? Wat heb je nodig qua bereik, inkomsten of erkenning?',
-      'placeholder-q9': 'Maandabonnement, pay-per-use, of eenmalig betalen en voor altijd profiteren — wat voelt eerlijk voor de waarde die je krijgt?',
-      'placeholder-q10': 'Bijv. als vroege backer of via crowdfunding — in ruil voor levenslange toegang, vroege functies of uitgebreide voordelen...',
-      'placeholder-q11': 'Een use-case, een wens of een frustratie die we nog niet hebben gevraagd...',
+      'placeholder-message': 'Vertel wie je bent en wat je zoekt — een vraag, een use-case, of gewoon \'hou me op de hoogte\'.',
       'alert-captcha': 'Dat antwoord klopt niet. Los de som op en probeer het opnieuw.',
       'alert-name': 'Vul alsjeblieft je naam in.',
       'alert-email': 'Vul alsjeblieft je e-mailadres in.',
-      'alert-questions': 'Beantwoord alsjeblieft alle vragen voordat je het formulier verstuurt.'
+      'alert-questions': 'Laat alsjeblieft een kort bericht achter voordat je verstuurt.'
     }
   };
 
