@@ -1,4 +1,4 @@
 1:"$Sreact.fragment"
 2:I[39756,["/modelstudio/_next/static/chunks/fc6fe8b5857274ac.js","/modelstudio/_next/static/chunks/247eb132b7f7b574.js","/modelstudio/_next/static/chunks/066a412707cdf997.js","/modelstudio/_next/static/chunks/46b967b1dcbd1c2c.js"],"default"]
 3:I[37457,["/modelstudio/_next/static/chunks/fc6fe8b5857274ac.js","/modelstudio/_next/static/chunks/247eb132b7f7b574.js","/modelstudio/_next/static/chunks/066a412707cdf997.js","/modelstudio/_next/static/chunks/46b967b1dcbd1c2c.js"],"default"]
-0:{"buildId":"kWqpwzrG7apEHkaaj65Tb","rsc":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"loading":null,"isPartial":false}
+0:{"buildId":"0a541jR8hpVlCNDG_L_Ut","rsc":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"loading":null,"isPartial":false}
