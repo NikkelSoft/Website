@@ -1,6 +1,6 @@
 <?php
 // ----------------------------------------------------
-// NikkelSoft – Model Studio User Validation Form Handler
+// NikkelSoft – Ludisco User Validation Form Handler
 // Hosting: Hostnet (shared hosting compatible)
 // Mailer:  PHPMailer via SMTP
 // ----------------------------------------------------
@@ -102,7 +102,7 @@ $sep = str_repeat("-", 56);
 // ── Admin notification ───────────────────────────────────
 
 $adminBody = implode("\n", [
-    "New Model Studio early-access / contact message",
+    "New Ludisco early-access / contact message",
     $sep,
     "Name:  $name",
     "Email: $email",
@@ -111,7 +111,7 @@ $adminBody = implode("\n", [
     $message,
 ]);
 
-$sentAdmin = sendMail(ADMIN_TO, "Eric Nikkelen", "Model Studio – New Early-Access Message", $adminBody);
+$sentAdmin = sendMail(ADMIN_TO, "Eric Nikkelen", "Ludisco – New Early-Access Message", $adminBody);
 
 // ── Mailing list ─────────────────────────────────────────
 $csvFile = __DIR__ . '/data/mailinglist.csv';
@@ -130,10 +130,10 @@ if ($fh) {
 $confirmBody = implode("\n", [
     "Hi $name,",
     "",
-    "Thanks for reaching out about Model Studio.",
+    "Thanks for reaching out about Ludisco.",
     "",
     "You're now on the early access list. We'll reach out personally",
-    "when Model Studio is ready to launch — no spam, just the launch.",
+    "when Ludisco is ready to launch — no spam, just the launch.",
     "",
     "Below is a copy of your message for your own reference.",
     "",
@@ -147,7 +147,7 @@ $confirmBody = implode("\n", [
     "NikkelSoft · modelstudio.io",
 ]);
 
-sendMail($email, $name, "Model Studio – Thanks for your message!", $confirmBody);
+sendMail($email, $name, "Ludisco – Thanks for your message!", $confirmBody);
 
 // ── Respond ──────────────────────────────────────────────
 
