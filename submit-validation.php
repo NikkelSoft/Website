@@ -1,6 +1,6 @@
 <?php
 // ----------------------------------------------------
-// NikkelSoft – Ludisco User Validation Form Handler
+// NikkelSoft – Ludinity User Validation Form Handler
 // Hosting: Hostnet (shared hosting compatible)
 // Mailer:  PHPMailer via SMTP
 // ----------------------------------------------------
@@ -97,21 +97,41 @@ $name = clean($_POST["name"]);
 // Message is free text — keep line breaks, just trim.
 $message = trim((string)$_POST["message"]);
 
+// Optional extras sent by the /contribute/ form; absent on the
+// early-access form, so both keep working against this one handler.
+$isContribute = (($_POST["source"] ?? "") === "contribute");
+$interest = [];
+if (isset($_POST["interest"]) && is_array($_POST["interest"])) {
+    foreach ($_POST["interest"] as $item) {
+        $item = clean($item);
+        if ($item !== "") $interest[] = $item;
+    }
+}
+
 $sep = str_repeat("-", 56);
 
 // ── Admin notification ───────────────────────────────────
 
-$adminBody = implode("\n", [
-    "New Ludisco early-access / contact message",
+$adminLines = [
+    $isContribute ? "New Ludinity contribution offer" : "New Ludinity early-access / contact message",
     $sep,
     "Name:  $name",
     "Email: $email",
-    "",
-    "Message:",
-    $message,
-]);
+];
+if (!empty($interest)) {
+    $adminLines[] = "";
+    $adminLines[] = "Wants to contribute by:";
+    foreach ($interest as $item) {
+        $adminLines[] = "- $item";
+    }
+}
+$adminLines[] = "";
+$adminLines[] = "Message:";
+$adminLines[] = $message;
+$adminBody = implode("\n", $adminLines);
 
-$sentAdmin = sendMail(ADMIN_TO, "Eric Nikkelen", "Ludisco – New Early-Access Message", $adminBody);
+$adminSubject = $isContribute ? "Ludinity – New Contribution Offer" : "Ludinity – New Early-Access Message";
+$sentAdmin = sendMail(ADMIN_TO, "Eric Nikkelen", $adminSubject, $adminBody);
 
 // ── Mailing list ─────────────────────────────────────────
 $csvFile = __DIR__ . '/data/mailinglist.csv';
@@ -127,27 +147,49 @@ if ($fh) {
 
 // ── Participant confirmation ─────────────────────────────
 
-$confirmBody = implode("\n", [
-    "Hi $name,",
-    "",
-    "Thanks for reaching out about Ludisco.",
-    "",
-    "You're now on the early access list. We'll reach out personally",
-    "when Ludisco is ready to launch — no spam, just the launch.",
-    "",
-    "Below is a copy of your message for your own reference.",
-    "",
-    $sep,
-    $message,
-    $sep,
-    "",
-    "Have questions or thoughts to add? Just reply to this email.",
-    "",
-    "Eric Nikkelen",
-    "NikkelSoft · modelstudio.io",
-]);
-
-sendMail($email, $name, "Ludisco – Thanks for your message!", $confirmBody);
+if ($isContribute) {
+    $confirmBody = implode("\n", [
+        "Hi $name,",
+        "",
+        "Thanks for offering to help build Ludinity — that genuinely",
+        "means a lot at this stage.",
+        "",
+        "We'll get back to you personally to follow up on your offer.",
+        "",
+        "Below is a copy of your message for your own reference.",
+        "",
+        $sep,
+        $message,
+        $sep,
+        "",
+        "Have questions or thoughts to add? Just reply to this email.",
+        "",
+        "Eric Nikkelen",
+        "NikkelSoft · nikkelsoft.com",
+    ]);
+    sendMail($email, $name, "Ludinity – Thanks for offering to contribute!", $confirmBody);
+} else {
+    $confirmBody = implode("\n", [
+        "Hi $name,",
+        "",
+        "Thanks for reaching out about Ludinity.",
+        "",
+        "You're now on the early access list. We'll reach out personally",
+        "when Ludinity is ready to launch — no spam, just the launch.",
+        "",
+        "Below is a copy of your message for your own reference.",
+        "",
+        $sep,
+        $message,
+        $sep,
+        "",
+        "Have questions or thoughts to add? Just reply to this email.",
+        "",
+        "Eric Nikkelen",
+        "NikkelSoft · nikkelsoft.com",
+    ]);
+    sendMail($email, $name, "Ludinity – Thanks for your message!", $confirmBody);
+}
 
 // ── Respond ──────────────────────────────────────────────
 
